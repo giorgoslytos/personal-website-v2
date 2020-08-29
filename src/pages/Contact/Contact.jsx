@@ -18,7 +18,7 @@ const Contact = () => {
   useEffect(() => {
     if (email === true) setValidEmail(true);
     else
-      /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email)
+      /^[\w-.]+@([\w-]+.)+[\w-]{2,4}$/.test(email)
         ? setValidEmail(true)
         : setValidEmail(false);
   }, [email]);
@@ -57,14 +57,16 @@ const Contact = () => {
             console.log('Sent!');
           },
           function (err) {
-            alert('Send email failed!\r\n Response:\n ' + JSON.stringify(err));
+            alert(
+              'Failed to send message. Please try again or reach out via email directly.'
+            );
           }
         );
     } else {
       if (name && email && subject && message && !validEmail) {
-        alert('Enter a valid email');
+        alert('Please enter a valid email address.');
       } else {
-        alert('All textfield must be field!');
+        alert('Please fill in all fields.');
       }
     }
   };
@@ -81,19 +83,19 @@ const Contact = () => {
                 <div className="desc">
                   <p className="text-large">Let's talk!</p>
                   <p className="text-large">
-                    I’m always available on{' '}
+                    I’m always reachable on{' '}
                     <a
                       className="q3"
                       target="blank"
                       href="https://www.linkedin.com/in/george-litos-215b2918a/"
                     >
-                      linkedIn
+                      LinkedIn
                     </a>{' '}
-                    and by{' '}
+                    and via{' '}
                     <a className="q3" href="mailto:georgioslytos@gmail.com">
                       email
                     </a>
-                    , but you can fill out this fancy form!
+                    , or you can send me a message directly using the form below.
                   </p>
                 </div>
                 <div action="" className="forms-wrapper">
@@ -104,7 +106,7 @@ const Contact = () => {
                         type="text"
                         name="name"
                         id="name"
-                        placeholder="John Doe"
+                        placeholder="Your name"
                         className="input"
                         ref={addToRefs}
                         style={
@@ -124,10 +126,10 @@ const Contact = () => {
                     <div className="form-control">
                       <div className="h5">email</div>
                       <input
-                        type="emai"
+                        type="email"
                         name="email"
                         id="email"
-                        placeholder="johndoe@nowhere.com"
+                        placeholder="you@example.com"
                         className="input"
                         ref={addToRefs}
                         style={
@@ -153,7 +155,7 @@ const Contact = () => {
                       type="text"
                       name="subject"
                       id="subject"
-                      placeholder="Let me tell you something..."
+                      placeholder="Project inquiry, collaboration, etc."
                       className="input"
                       style={
                         subject !== ''
@@ -172,11 +174,12 @@ const Contact = () => {
                   </div>
                   <div className="form-control">
                     <div className="h5">message</div>
-                    <input
+                    <textarea
                       type="text"
+                      rows={3}
                       name="message"
                       id="message"
-                      placeholder="You are literally the worst... Like... Really!"
+                      placeholder="Write your message here..."
                       className="input"
                       style={
                         message !== ''
@@ -193,12 +196,12 @@ const Contact = () => {
                       ref={addToRefs}
                     />
                   </div>
-                  <a
+                  <button
                     className={`q3 cta ${submittable ? '' : 'forbidden'}`}
                     onClick={() => sendEmail()}
                   >
                     Send
-                  </a>
+                  </button>
                 </div>
               </>
             )}

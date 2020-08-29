@@ -103,19 +103,18 @@ const Home = () => {
             Hi!
           </div>
           <div className="h3" ref={addToRefs}>
-            I'm <span className="q1">george litos</span>
+            I'm <span className="q1">George Litos</span>
           </div>
           <div className="h4" ref={addToRefs}>
-            software engineer &&
+            Software Engineer &amp;
           </div>
           <div className="h4" ref={addToRefs}>
-            full stack web developer
+            Full-Stack Web Developer
           </div>
         </div>
       </div>
       <div
         className="footer"
-        style={{ opacity: scrollPos ? ' 0' : '1' }}
         style={
           scrollPos
             ? { opacity: '0', pointerEvents: 'none', cursor: 'none' }

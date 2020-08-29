@@ -24,10 +24,10 @@ const Success = () => {
   return (
     <div className="success container">
       <div className="h5" ref={par1}>
-        Thank you for sumbitting the form!
+        Thank you for reaching out!
       </div>
       <div className="h5" ref={par2}>
-        I will contact you as soon as possible!
+        I will get back to you as soon as possible.
       </div>
       <svg
         // onClick={drawSvg}

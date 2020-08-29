@@ -141,36 +141,36 @@ const About = () => {
         <div className="title-line" ref={lineRef}></div>
       </div>
       <div className="flex">
-        <CircleTitle num="02.01" title="Who am I?" />
+        <CircleTitle num="02.01" title="About Me" />
         <div className="content mx-2">
           <p className="text-medium white" ref={addToTextRefs}>
-            I'm George, a software engineer, based in Thessaloniki, Greece.
+            I'm George, a software engineer based in Thessaloniki, Greece.
           </p>
           <p className="text-medium white" ref={addToTextRefs}>
-            Graduate of the Electrical and Computer Engineering Department of
-            the University of Thessaly
+            I hold a degree from the Department of Electrical and Computer
+            Engineering at the University of Thessaly.
           </p>
           <p className="text-medium white" ref={addToTextRefs}>
-            I’m predominantly a Front-End Developer, but I am also interested at
-            - and have some professional and hobbyist experience with - the
-            Back-End.
+            I specialize primarily in front-end development, with professional
+            and personal experience in back-end engineering as well.
           </p>
           <p className="text-medium white" ref={addToTextRefs}>
-            I enjoy creating websites and web apps and learning anything about
-            the web and latest technology developments.
+            I enjoy building responsive websites and web applications while
+            staying up to date with modern web technologies.
           </p>
           <p className="text-medium white" ref={addToTextRefs}>
-            I have professional experience as an AEM developer (a CMS written in
-            Java), JQuery, Bootstrap and Parsley
+            Professionally, I have worked as an Adobe Experience Manager (AEM)
+            developer—a Java-based CMS—alongside technologies such as jQuery,
+            Bootstrap, and Parsley.
           </p>
         </div>
       </div>
       <div className="flex">
-        <CircleTitle num="02.02" title="Skills?" />
+        <CircleTitle num="02.02" title="Skills" />
         <div className="content">
           <p className="text-medium white m-2" ref={addToTextRefs}>
-            My main field of expertise is JavaScript and generally the front end
-            stack. More specifically, I feel I am for fluent in the below
+            My core expertise lies in JavaScript and the modern front-end stack.
+            In particular, I have hands-on experience with the following
             technologies:
           </p>
           <div className="text-center" ref={mainSkillsDivRef}>
@@ -193,9 +193,8 @@ const About = () => {
             )}
           </div>
           <p className="text-medium white m-2" ref={addToTextRefs}>
-            Some languages, libraries and technologies that I have worked with
-            as a professional or as a hobbyist, (I'm not an expert in most of
-            them by any means):
+            Additional languages, libraries, and frameworks I have worked with
+            across professional and personal projects:
           </p>
           <div className="text-center" ref={skillsDivRef}>
             {skills && skills[0].skills ? (
@@ -215,15 +214,10 @@ const About = () => {
         </div>
       </div>
       <div className="flex">
-        <CircleTitle num="02.03" title="Toolset?" />
+        <CircleTitle num="02.03" title="Toolset" />
         <div className="content">
           <p className="text-medium white m-2" ref={addToTextRefs}>
-            I know that this subsection doesn't really have any meaning, but why
-            not include it when I know it make my website appear bigger? ;). It
-            is also a great conversation starter!
-          </p>
-          <p className="text-medium white m-2" ref={addToTextRefs}>
-            I use the following tools to assist me in web development:
+            Tools and utilities I rely on in my day-to-day development workflow:
           </p>
           <div className="text-center" ref={techsDivRef}>
             {technologies && technologies[0].technologies ? (
