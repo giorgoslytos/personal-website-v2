@@ -1,68 +1,69 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Personal Website
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+- Node.js 26 or newer
+- Yarn 1
 
-### `yarn start`
+## Development
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Install dependencies and start the Vite development server:
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+```sh
+yarn install
+yarn start
+```
 
-### `yarn test`
+The app runs at [http://localhost:5173](http://localhost:5173).
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Firebase Hosting
 
-### `yarn build`
+The Firebase project is selected in `.firebaserc`. The Hosting target `main`
+maps to the `georgelitos` site, and Firebase deploys the Vite `build` directory
+as configured in `firebase.json`.
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Environment variables
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+The Firebase web config uses the `REACT_APP_FIREBASE_*` variable names listed
+in `.env.example`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- For local development, copy `.env.example` to `.env.local` and fill in the
+  values. `.env.local` is git-ignored.
+- The GitHub Actions deploy workflow reads the same variable names from
+  repository Actions variables.
 
-### `yarn eject`
+These are frontend build-time settings: Vite embeds them in the browser bundle.
+Do not put private credentials or service-account keys in these variables.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Deploy
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+From the project directory:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```sh
+npx firebase-tools@latest login
+yarn build
+npx firebase-tools@latest deploy --only hosting:main
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+The login step is needed once per machine/account. The deploy command uploads
+the contents of `build` to the `georgelitos` Hosting site. GitHub/CI deploys
+run automatically on pushes to `master` and deploy to the same Hosting target.
 
-## Learn More
+### GitHub Actions setup
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+In the repository's **Settings → Secrets and variables → Actions**, add the
+eight `REACT_APP_FIREBASE_*` entries from `.env.example` as repository
+variables. Add a `FIREBASE_SERVICE_ACCOUNT` repository secret containing the
+JSON key for a service account with permission to deploy Firebase Hosting.
+Never commit the service-account key.
+The workflow will fail to deploy until these repository variables and the
+service-account secret have been added.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Live site: [https://georgelitos.firebaseapp.com](https://georgelitos.firebaseapp.com)
 
-### Code Splitting
+## Scripts
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `yarn build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+- `yarn start` starts the development server.
+- `yarn test` runs the tests once.
+- `yarn test:watch` runs the tests in watch mode.
+- `yarn build` writes the production bundle to `build`.

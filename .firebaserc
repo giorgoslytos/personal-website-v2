@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "personal-website-f8fa4"
+  },
+  "targets": {
+    "personal-website-f8fa4": {
+      "hosting": {
+        "main": [
+          "georgelitos"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
