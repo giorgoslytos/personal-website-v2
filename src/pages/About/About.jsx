@@ -13,123 +13,139 @@ import { gsapShorthand } from '../../utils/gsapShorthand';
 
 gsap.registerPlugin(CSSPlugin, CSSRulePlugin);
 
+const normalizeTechnology = (technology) => technology.toLowerCase().trim();
+
+const matchesTechnology = (technology, candidate) => {
+  const normalizedTechnology = normalizeTechnology(technology);
+  const normalizedCandidate = normalizeTechnology(candidate);
+  return (
+    normalizedTechnology === normalizedCandidate ||
+    (normalizedCandidate.includes('(aem)') &&
+      (normalizedTechnology === 'aem' ||
+        normalizedTechnology === 'adobe experience manager'))
+  );
+};
+
+const uniqueItems = (items) =>
+  Array.from(
+    new Map(items.map((item) => [normalizeTechnology(item), item])).values()
+  );
+
+const getCollectionValues = (collection, property) =>
+  collection ? collection.flatMap((item) => item[property] || []) : [];
+
+const animateBadges = (badges, trigger, idPrefix) => {
+  badges.forEach((badge, index) => {
+    gsap.fromTo(
+      badge,
+      {
+        autoAlpha: 0,
+        top: '20px',
+      },
+      {
+        duration: 0.5,
+        delay: `${index * 0.1}`,
+        autoAlpha: 1,
+        top: 0,
+        ease: 'power4.inOut',
+        scrollTrigger: {
+          id: `${idPrefix}-${index + 1}`,
+          trigger,
+          start: 'top 50%',
+          toggleActions: 'play none none none',
+        },
+      }
+    );
+  });
+};
+
+const renderLoader = () => (
+  <Loader
+    type="ThreeDots"
+    color="#00ffec"
+    height="100"
+    width="100"
+    style={{ textAlign: 'center', margin: '10rem' }}
+  />
+);
+
 const About = () => {
-  const { skills, mainSkills, technologies } = useContext(FirebaseContext);
+  const {
+    aboutInfo,
+    currentStack,
+    pastStack,
+    otherStack,
+    technologies,
+  } = useContext(FirebaseContext);
+
+  const aboutParagraphs = getCollectionValues(aboutInfo, 'paragraphs');
+  const coreStack = uniqueItems(getCollectionValues(currentStack, 'technologies'));
+  const previousTechnologies = uniqueItems(
+    getCollectionValues(pastStack, 'technologies')
+  );
+  const otherTechnologies = uniqueItems(
+    getCollectionValues(otherStack, 'technologies')
+  );
+  const excludedTools = [...coreStack, ...previousTechnologies];
+  const currentTools = uniqueItems(
+    getCollectionValues(technologies, 'technologies')
+  ).filter(
+    (technology) =>
+      !excludedTools.some((excluded) => matchesTechnology(technology, excluded))
+  );
+
   const textRefs = useRef([]);
   const techBadgeRefs = useRef([]);
-  const skillBadgeRefs = useRef([]);
+  const otherBadgeRefs = useRef([]);
+  const pastBadgeRefs = useRef([]);
   const mainSkillBadgeRefs = useRef([]);
-  const skillsDivRef = useRef([]);
-  const mainSkillsDivRef = useRef([]);
-  const techsDivRef = useRef([]);
-  const lineRef = useRef([]);
+  const otherDivRef = useRef(null);
+  const pastDivRef = useRef(null);
+  const mainSkillsDivRef = useRef(null);
+  const techsDivRef = useRef(null);
+  const lineRef = useRef(null);
 
   useEffect(() => {
-    textRefs.current.forEach((el, index) => {
-      gsapShorthand(el, 1.2, '30px');
-    });
     gsapLine(lineRef.current, 1.2);
   }, []);
 
   useEffect(() => {
-    skillBadgeRefs.current.forEach((badge, index) => {
-      gsap.fromTo(
-        badge,
-        {
-          autoAlpha: 0,
-          top: '20px',
-        },
-        {
-          duration: 0.5,
-          delay: `${index * 0.1}`,
-          autoAlpha: 1,
-          top: 0,
-          ease: 'power4.inOut',
-          scrollTrigger: {
-            id: `skills-${index + 1}`,
-            trigger: skillsDivRef.current,
-            start: 'top 50%',
-            toggleActions: 'play none none none',
-          },
-        }
-      );
+    textRefs.current.forEach((el) => {
+      gsapShorthand(el, 1.2, '30px');
     });
-  }, [skills]);
+  }, [aboutInfo]);
 
   useEffect(() => {
-    mainSkillBadgeRefs.current.forEach((badge, index) => {
-      gsap.fromTo(
-        badge,
-        {
-          autoAlpha: 0,
-          top: '20px',
-        },
-        {
-          duration: 0.5,
-          delay: `${index * 0.1}`,
-          autoAlpha: 1,
-          top: 0,
-          ease: 'power4.inOut',
-          scrollTrigger: {
-            id: `main-skills-${index + 1}`,
-            trigger: mainSkillBadgeRefs.current,
-            start: 'top 50%',
-            toggleActions: 'play none none none',
-          },
-        }
-      );
-    });
-  }, [mainSkills]);
+    animateBadges(mainSkillBadgeRefs.current, mainSkillsDivRef.current, 'main-skills');
+  }, [currentStack]);
 
   useEffect(() => {
-    techBadgeRefs.current.forEach((badge, index) => {
-      gsap.fromTo(
-        badge,
-        {
-          autoAlpha: 0,
-          top: '20px',
-        },
-        {
-          duration: 0.5,
-          delay: `${index * 0.1}`,
-          autoAlpha: 1,
-          top: 0,
-          ease: 'power4.inOut',
-          scrollTrigger: {
-            id: `techs-${index + 1}`,
-            trigger: techsDivRef.current,
-            start: 'top 50%',
-            toggleActions: 'play none none none',
-          },
-        }
-      );
-    });
+    animateBadges(otherBadgeRefs.current, otherDivRef.current, 'other-stack');
+  }, [otherStack]);
+
+  useEffect(() => {
+    animateBadges(pastBadgeRefs.current, pastDivRef.current, 'past-stack');
+  }, [pastStack]);
+
+  useEffect(() => {
+    animateBadges(techBadgeRefs.current, techsDivRef.current, 'techs');
   }, [technologies]);
 
   useEffect(() => {
     ScrollTrigger.refresh();
-  }, [skills, technologies]);
+  }, [currentStack, otherStack, pastStack, technologies]);
 
-  const addToTextRefs = (el) => {
-    if (el && !textRefs.current.includes(el)) {
-      textRefs.current.push(el);
+  const addRef = (refList) => (el) => {
+    if (el && !refList.current.includes(el)) {
+      refList.current.push(el);
     }
   };
-  const addToSkillsBadgeRefs = (el) => {
-    if (el && !skillBadgeRefs.current.includes(el)) {
-      skillBadgeRefs.current.push(el);
-    }
-  };
-  const addToMainSkillsBadgeRefs = (el) => {
-    if (el && !mainSkillBadgeRefs.current.includes(el)) {
-      mainSkillBadgeRefs.current.push(el);
-    }
-  };
-  const addToTechBadgeRefs = (el) => {
-    if (el && !techBadgeRefs.current.includes(el)) {
-      techBadgeRefs.current.push(el);
-    }
-  };
+
+  const addToTextRefs = addRef(textRefs);
+  const addToMainSkillsBadgeRefs = addRef(mainSkillBadgeRefs);
+  const addToOtherBadgeRefs = addRef(otherBadgeRefs);
+  const addToPastBadgeRefs = addRef(pastBadgeRefs);
+  const addToTechBadgeRefs = addRef(techBadgeRefs);
 
   return (
     <div className="About" id="about">
@@ -143,73 +159,76 @@ const About = () => {
       <div className="flex">
         <CircleTitle num="02.01" title="About Me" />
         <div className="content mx-2">
-          <p className="text-medium white" ref={addToTextRefs}>
-            I'm George, a software engineer based in Thessaloniki, Greece.
-          </p>
-          <p className="text-medium white" ref={addToTextRefs}>
-            I hold a degree from the Department of Electrical and Computer
-            Engineering at the University of Thessaly.
-          </p>
-          <p className="text-medium white" ref={addToTextRefs}>
-            I specialize primarily in front-end development, with professional
-            and personal experience in back-end engineering as well.
-          </p>
-          <p className="text-medium white" ref={addToTextRefs}>
-            I enjoy building responsive websites and web applications while
-            staying up to date with modern web technologies.
-          </p>
-          <p className="text-medium white" ref={addToTextRefs}>
-            Professionally, I have worked as an Adobe Experience Manager (AEM)
-            developer—a Java-based CMS—alongside technologies such as jQuery,
-            Bootstrap, and Parsley.
-          </p>
+          {aboutInfo ? (
+            aboutParagraphs.map((paragraph, index) => (
+              <p className="text-medium white" ref={addToTextRefs} key={index}>
+                {paragraph}
+              </p>
+            ))
+          ) : (
+            renderLoader()
+          )}
         </div>
       </div>
       <div className="flex">
         <CircleTitle num="02.02" title="Skills" />
         <div className="content">
           <p className="text-medium white m-2" ref={addToTextRefs}>
-            My core expertise lies in JavaScript and the modern front-end stack.
-            In particular, I have hands-on experience with the following
-            technologies:
+            My current core stack includes:
           </p>
-          <div className="text-center" ref={mainSkillsDivRef}>
-            {mainSkills && mainSkills[0].skills ? (
-              mainSkills[0].skills.map((skill) => (
-                <Badge
-                  name={skill}
-                  key={skill}
-                  ref={addToMainSkillsBadgeRefs}
-                />
-              ))
-            ) : (
-              <Loader
-                type="ThreeDots"
-                color="#00ffec"
-                height="100"
-                width="100"
-                style={{ textAlign: 'center', margin: '10rem' }}
-              />
-            )}
+          <div
+            className="text-center"
+            ref={mainSkillsDivRef}
+            role="group"
+            aria-label="Core stack"
+          >
+            {currentStack
+              ? coreStack.map((skill) => (
+                  <Badge
+                    name={skill}
+                    key={skill}
+                    ref={addToMainSkillsBadgeRefs}
+                  />
+                ))
+              : renderLoader()}
           </div>
           <p className="text-medium white m-2" ref={addToTextRefs}>
-            Additional languages, libraries, and frameworks I have worked with
-            across professional and personal projects:
+            Other technologies I have experience with:
           </p>
-          <div className="text-center" ref={skillsDivRef}>
-            {skills && skills[0].skills ? (
-              skills[0].skills.map((skill) => (
-                <Badge name={skill} key={skill} ref={addToSkillsBadgeRefs} />
-              ))
-            ) : (
-              <Loader
-                type="ThreeDots"
-                color="#00ffec"
-                height="100"
-                width="100"
-                style={{ textAlign: 'center', margin: '10rem' }}
-              />
-            )}
+          <div
+            className="text-center"
+            ref={otherDivRef}
+            role="group"
+            aria-label="Other technologies"
+          >
+            {otherStack
+              ? otherTechnologies.map((technology) => (
+                  <Badge
+                    name={technology}
+                    key={technology}
+                    ref={addToOtherBadgeRefs}
+                  />
+                ))
+              : renderLoader()}
+          </div>
+          <p className="text-medium white m-2" ref={addToTextRefs}>
+            Previous technologies I have worked with:
+          </p>
+          <div
+            className="text-center"
+            ref={pastDivRef}
+            role="group"
+            aria-label="Previous technologies"
+          >
+            {pastStack
+              ? previousTechnologies.map((technology) => (
+                  <Badge
+                    name={technology}
+                    key={technology}
+                    ref={addToPastBadgeRefs}
+                  />
+                ))
+              : renderLoader()}
           </div>
         </div>
       </div>
@@ -217,22 +236,19 @@ const About = () => {
         <CircleTitle num="02.03" title="Toolset" />
         <div className="content">
           <p className="text-medium white m-2" ref={addToTextRefs}>
-            Tools and utilities I rely on in my day-to-day development workflow:
+            Tools and utilities I use in my day-to-day development workflow:
           </p>
-          <div className="text-center" ref={techsDivRef}>
-            {technologies && technologies[0].technologies ? (
-              technologies[0].technologies.map((tech) => (
-                <Badge name={tech} key={tech} ref={addToTechBadgeRefs} />
-              ))
-            ) : (
-              <Loader
-                type="ThreeDots"
-                color="#00ffec"
-                height="100"
-                width="100"
-                style={{ textAlign: 'center', margin: '10rem' }}
-              />
-            )}
+          <div
+            className="text-center"
+            ref={techsDivRef}
+            role="group"
+            aria-label="Current toolset"
+          >
+            {technologies
+              ? currentTools.map((tech) => (
+                  <Badge name={tech} key={tech} ref={addToTechBadgeRefs} />
+                ))
+              : renderLoader()}
           </div>
         </div>
       </div>

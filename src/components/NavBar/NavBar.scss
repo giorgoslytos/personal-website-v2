@@ -1,5 +1,6 @@
 .NavBar {
   position: fixed;
+  top: 0;
   visibility: hidden;
   right: 0;
   width: 100%;
@@ -61,14 +62,15 @@
   align-items: center;
   text-align: center;
   background: #153044;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   height: 100vh;
   transition: transform 0.4s ease;
   width: 100%;
   z-index: 2;
   @media only screen and (min-width: 700px) {
-    visibility: hidden !important;
+    display: none;
   }
 }
 

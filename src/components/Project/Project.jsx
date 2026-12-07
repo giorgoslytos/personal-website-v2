@@ -1,9 +1,11 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './Project.scss';
 import ProjectImg from './ProjectImg/ProjectImg';
 import ProjectDesc from './ProjectDesc/ProjectDesc';
 import Badge from '../Badge/Badge';
 import { gsapShorthand } from '../../utils/gsapShorthand';
+import { resolveProjectImage } from '../../utils/resolveProjectImage';
 
 const Project = ({ align, projectInfo }) => {
   const refs = useRef([]);
@@ -90,13 +92,16 @@ const Project = ({ align, projectInfo }) => {
           </a>
         </div>
       </div>
-      <a href={projectInfo.projectLinks[1]} target="blank">
+      <Link
+        to={`/projects/${projectInfo.id}`}
+        aria-label={`View ${projectInfo.projectName} details`}
+      >
         <ProjectImg
           className="project-img"
           align={align}
-          img={projectInfo.projectImg}
+          img={resolveProjectImage(projectInfo.projectImg)}
         />
-      </a>
+      </Link>
     </div>
   );
 };

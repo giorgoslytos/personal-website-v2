@@ -1,0 +1,82 @@
+@use '../../scss/typography';
+
+.ProjectDetail {
+  min-height: 100vh;
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+  color: #c5c6c7;
+
+  .project-detail-back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    color: #00ffec;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  .project-detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .project-detail-image-wrapper {
+    width: 100%;
+    max-width: 900px;
+    border: 2px solid #00ffec;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #1f2833;
+  }
+
+  .project-detail-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .project-detail-desc {
+    max-width: 900px;
+    line-height: 1.7;
+  }
+
+  .project-detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .project-detail-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .project-detail-link {
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #00ffec;
+    border-radius: 4px;
+    color: #00ffec;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(0, 255, 236, 0.12);
+    }
+  }
+
+  .project-detail-not-found {
+    padding: 4rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}

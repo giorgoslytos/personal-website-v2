@@ -1,13 +1,32 @@
 import React, { useRef, useEffect } from 'react';
+import { BrowserRouter, Route, Switch, useLocation } from 'react-router-dom';
 import ResizeContextProvider from './contexts/ResizeContext';
 import FirebaseContextProvider from './contexts/FirebaseContext';
 import ScrollContextProvider from './contexts/ScrollContext';
 import Projects from './pages/Projects/Projects';
+import ProjectDetail from './pages/ProjectDetail/ProjectDetail';
 import Contact from './pages/Contact/Contact';
 import About from './pages/About/About';
 import Home from './pages/Home/Home';
 import NavBar from './components/NavBar/NavBar';
 import { gsap } from 'gsap';
+
+const ScrollToHash = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      return;
+    }
+    const targetId = hash.slice(1);
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [pathname, hash]);
+
+  return null;
+};
 
 function App() {
   const headerRef = useRef()
@@ -23,19 +42,27 @@ function App() {
   }, []);
   return (
     <div className="App" id="home" ref={headerRef}>
-      <FirebaseContextProvider>
-        <ScrollContextProvider>
-          <ResizeContextProvider>
-            <NavBar />
-            <div className="container">
-              <Home />
-              <About />
-              <Projects />
-              <Contact />
-            </div>
-          </ResizeContextProvider>
-        </ScrollContextProvider>
-      </FirebaseContextProvider>
+      <BrowserRouter>
+        <ScrollToHash />
+        <FirebaseContextProvider>
+          <ScrollContextProvider>
+            <ResizeContextProvider>
+              <NavBar />
+              <div className="container">
+                <Switch>
+                  <Route exact path="/">
+                    <Home />
+                    <About />
+                    <Projects />
+                    <Contact />
+                  </Route>
+                  <Route path="/projects/:projectId" component={ProjectDetail} />
+                </Switch>
+              </div>
+            </ResizeContextProvider>
+          </ScrollContextProvider>
+        </FirebaseContextProvider>
+      </BrowserRouter>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { ScrollContext } from '../../contexts/ScrollContext';
 import { Pivot as Hamburger } from 'hamburger-react';
 import './NavBar.scss';
@@ -89,75 +90,78 @@ const NavBar = () => {
         <Hamburger toggled={isOpen} toggle={setOpen} color="#00ffec" />
         <div className="text-large white">{}</div>
         <div className="menu">
-          <a
+          <Link
             ref={addToRefs}
-            href="#home"
+            to="/#home"
             className={`menu-item h5 ${navLocation === 'home' ? 'active' : ''}`}
           >
             <span className="q3">01. </span>home
-          </a>
-          <a
+          </Link>
+          <Link
             ref={addToRefs}
-            href="#about"
+            to="/#about"
             className={`menu-item h5 ${
               navLocation === 'about' ? 'active' : ''
             }`}
           >
             <span className="q3">02. </span>about
-          </a>
-          <a
+          </Link>
+          <Link
             ref={addToRefs}
-            href="#projects"
+            to="/#projects"
             className={`menu-item h5 ${
               navLocation === 'projects' ? 'active' : ''
             }`}
           >
             <span className="q3">03. </span>projects
-          </a>
-          <a
+          </Link>
+          <Link
             ref={addToRefs}
-            href="#contact"
+            to="/#contact"
             className={`cta ${navLocation === 'contact' ? 'cta-active' : ''}`}
           >
             <div className="q3">Contact</div>
-          </a>
+          </Link>
         </div>
       </div>
       <div
         className="menu-mobile"
-        style={{ transform: isOpen ? 'translateY(0%)' : 'translateY(100%)' }}
+        style={{
+          transform: isOpen ? 'translateY(0%)' : 'translateY(100%)',
+          pointerEvents: isOpen ? 'auto' : 'none',
+        }}
       >
-        <a
-          href="#home"
+        <Link
+          to="/#home"
           className={`menu-item h5 ${navLocation === 'home' ? 'active' : ''}`}
           onClick={() => setOpen(false)}
         >
           <span className="q3">01. </span>home
-        </a>
-        <a
-          href="#about"
+        </Link>
+        <Link
+          to="/#about"
           className={`menu-item h5 ${navLocation === 'about' ? 'active' : ''}`}
           onClick={() => setOpen(false)}
         >
           <span className="q3">02. </span>about
-        </a>
-        <a
-          href="#projects"
+        </Link>
+        <Link
+          to="/#projects"
           onClick={() => setOpen(false)}
           className={`menu-item h5 ${
             navLocation === 'projects' ? 'active' : ''
           }`}
         >
           <span className="q3">03. </span>projects
-        </a>
+        </Link>
 
-        <a
-          href="#contact"
+        <Link
+          to="/#contact"
           className={`cta ${navLocation === 'contact' ? 'cta-active' : ''}`}
           onClick={() => setOpen(false)}
         >
           <div className="q3">Contact</div>
-        </a>
+        </Link>
       </div>
     </>
   );
