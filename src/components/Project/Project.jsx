@@ -49,9 +49,9 @@ const Project = ({ align, projectInfo }) => {
           Project
         </div>
         <div className="h3">{projectInfo.projectName}</div>
-        <ProjectDesc align={align} text={projectInfo.projectDesc} />
+        <ProjectDesc align={align} text={projectInfo.descriptionPreview} />
         <div className="badges">
-          {projectInfo.projectTechs.map((badgeName) => (
+          {projectInfo.projectTechs.slice(0, 3).map((badgeName) => (
             <Badge name={badgeName} key={badgeName} />
           ))}
         </div>

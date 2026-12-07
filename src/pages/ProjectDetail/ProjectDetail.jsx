@@ -1,6 +1,7 @@
 import React, { useContext, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Loader from 'react-loader-spinner';
+import ReactMarkdown from 'react-markdown';
 import { FirebaseContext } from '../../contexts/FirebaseContext';
 import Badge from '../../components/Badge/Badge';
 import { resolveProjectImage } from '../../utils/resolveProjectImage';
@@ -28,9 +29,10 @@ const ProjectDetail = () => {
     );
   }
 
-  const project = projects.find(
+  const projectIndex = projects.findIndex(
     (item) => item.id === projectId || item.projectNum === projectId
   );
+  const project = projectIndex >= 0 ? projects[projectIndex] : null;
 
   if (!project) {
     return (
@@ -45,6 +47,9 @@ const ProjectDetail = () => {
     );
   }
 
+  const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
+  const nextProject =
+    projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
   const [githubUrl, liveUrl] = project.projectLinks || [];
   const projectImgSrc = resolveProjectImage(project.projectImg);
 
@@ -70,16 +75,16 @@ const ProjectDetail = () => {
             />
           </div>
         )}
-        <p className="text-medium white project-detail-desc">
-          {project.projectDesc}
-        </p>
+        <div className="text-medium white project-detail-desc">
+          <ReactMarkdown>{project.description || ''}</ReactMarkdown>
+        </div>
         {project.projectTechs && project.projectTechs.length > 0 && (
           <div
             className="project-detail-badges"
             role="group"
             aria-label="Project technologies"
           >
-            {project.projectTechs.map((tech) => (
+            {project.projectTechs.slice(0, 6).map((tech) => (
               <Badge name={tech} key={tech} />
             ))}
           </div>
@@ -106,6 +111,26 @@ const ProjectDetail = () => {
             </a>
           )}
         </div>
+        {(previousProject || nextProject) && (
+          <nav className="project-detail-nav" aria-label="Project navigation">
+            {previousProject && (
+              <Link
+                to={`/projects/${previousProject.id}`}
+                className="project-detail-nav-link"
+              >
+                ← Previous: {previousProject.projectName}
+              </Link>
+            )}
+            {nextProject && (
+              <Link
+                to={`/projects/${nextProject.id}`}
+                className="project-detail-nav-link project-detail-nav-next"
+              >
+                Next: {nextProject.projectName} →
+              </Link>
+            )}
+          </nav>
+        )}
       </div>
     </div>
   );

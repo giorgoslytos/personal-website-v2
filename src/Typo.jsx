@@ -9,7 +9,7 @@ const Typo = () => {
     {
       projectNum: '01',
       projectName: 'First Project',
-      projectDesc:
+      descriptionPreview:
         'Nice! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatibus ipsam officia saepe repellat quasi impedit, ab ratione modi, vero quisquam magni et esse sit. Beatae.',
       projectTechs: ['React', 'Angular', 'Vue'],
       projectLinks: ['github.com', 'google.com'],
@@ -18,7 +18,7 @@ const Typo = () => {
     {
       projectNum: '02',
       projectName: 'Second Project',
-      projectDesc:
+      descriptionPreview:
         'Nice! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatibus ipsam officia saepe repellat quasi impedit, ab ratione modi, vero quisquam magni et esse sit. Beatae.',
       projectTechs: ['React', 'Angular', 'Vue'],
       projectLinks: ['github.com', 'google.com'],

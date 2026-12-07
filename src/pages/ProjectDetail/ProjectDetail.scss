@@ -1,14 +1,14 @@
-@use '../../scss/typography';
+@use "../../scss/typography";
 
 .ProjectDetail {
   min-height: 100vh;
-  padding-top: 8rem;
-  padding-bottom: 5rem;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
   color: #c5c6c7;
 
   .project-detail-back {
     display: inline-block;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     color: #00ffec;
     text-decoration: none;
     font-size: 1.1rem;
@@ -17,6 +17,10 @@
     &:hover {
       opacity: 0.8;
     }
+  }
+
+  .title {
+    margin: 1rem 0 2rem 0;
   }
 
   .project-detail-body {
@@ -45,12 +49,44 @@
   .project-detail-desc {
     max-width: 900px;
     line-height: 1.7;
+
+    h2,
+    h3 {
+      margin: 2rem 0 0.75rem;
+      color: #00ffec;
+    }
+
+    p,
+    ul {
+      margin: 0 0 1rem;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+    }
+
+    li + li {
+      margin-top: 0.4rem;
+    }
+
+    a {
+      color: #00ffec;
+    }
+
+    code {
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+    }
   }
 
   .project-detail-badges {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    .badge {
+      visibility: visible;
+    }
   }
 
   .project-detail-links {
@@ -66,7 +102,9 @@
     border-radius: 4px;
     color: #00ffec;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
 
     &:hover {
       background-color: rgba(0, 255, 236, 0.12);
@@ -78,5 +116,32 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+  }
+
+  .project-detail-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 900px;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0, 255, 236, 0.25);
+  }
+
+  .project-detail-nav-link {
+    color: #00ffec;
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  .project-detail-nav-next {
+    margin-left: auto;
   }
 }

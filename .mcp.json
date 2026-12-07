@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "firebase": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "firebase-tools@15.38.1",
+        "mcp",
+        "--only",
+        "core,firestore"
+      ]
+    }
+  }
+}

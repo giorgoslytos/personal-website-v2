@@ -11,18 +11,23 @@ import Home from './pages/Home/Home';
 import NavBar from './components/NavBar/NavBar';
 import { gsap } from 'gsap';
 
-const ScrollToHash = () => {
+export const ScrollToHash = () => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (!hash) {
       return;
     }
+
     const targetId = hash.slice(1);
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    const frame = window.requestAnimationFrame(() => {
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, [pathname, hash]);
 
   return null;

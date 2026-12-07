@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Economica&family=Poppins&family=Quicksand&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Economica&family=Poppins&family=Quicksand&display=swap");
 
 html {
   scroll-behavior: smooth;
@@ -118,7 +118,7 @@ button.cta {
   font-size: 20px;
   color: #c5c6c7;
   &:before {
-    content: '';
+    content: "";
     margin-right: 1rem;
     margin-bottom: 5px;
     width: 7px;

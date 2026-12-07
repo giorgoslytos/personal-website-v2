@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ScrollContext } from '../../contexts/ScrollContext';
 import { Pivot as Hamburger } from 'hamburger-react';
 import './NavBar.scss';
@@ -11,8 +11,9 @@ gsap.registerPlugin(CSSPlugin, CSSRulePlugin);
 
 const NavBar = () => {
   const { scrollPos, navPos } = useContext(ScrollContext);
+  const { pathname, hash } = useLocation();
   const [isOpen, setOpen] = useState(false);
-  const [navLocation, setNavLocation] = useState('home');
+  const [hashLocation, setHashLocation] = useState(() => hash.slice(1) || 'home');
 
   const revealRefs = useRef([]);
   revealRefs.current = [];
@@ -25,13 +26,19 @@ const NavBar = () => {
   }, [isOpen]);
 
   useEffect(() => {
+    setHashLocation(hash.slice(1) || 'home');
+  }, [hash]);
+
+  useEffect(() => {
     const handleNav = () => {
-      setNavLocation(window.location.hash.slice(1));
+      setHashLocation(window.location.hash.slice(1) || 'home');
     };
 
     window.addEventListener('hashchange', handleNav);
     return () => window.removeEventListener('hashchange', handleNav);
-  });
+  }, []);
+
+  const navLocation = pathname.startsWith('/projects') ? 'projects' : hashLocation;
 
   useEffect(() => {
     gsap.from(headerRef.current, {
