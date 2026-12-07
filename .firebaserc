@@ -7,6 +7,9 @@
       "hosting": {
         "main": [
           "georgelitos"
+        ],
+        "legacy-redirect": [
+          "personal-website-f8fa4"
         ]
       }
     }

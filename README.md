@@ -22,18 +22,9 @@ The Firebase project is selected in `.firebaserc`. The Hosting target `main`
 maps to the `georgelitos` site, and Firebase deploys the Vite `build` directory
 as configured in `firebase.json`.
 
-### Environment variables
-
-The Firebase web config uses the `REACT_APP_FIREBASE_*` variable names listed
-in `.env.example`.
-
-- For local development, copy `.env.example` to `.env.local` and fill in the
-  values. `.env.local` is git-ignored.
-- The GitHub Actions deploy workflow reads the same variable names from
-  repository Actions variables.
-
-These are frontend build-time settings: Vite embeds them in the browser bundle.
-Do not put private credentials or service-account keys in these variables.
+The Firebase web config is defined directly in `src/firebase/config.js` and is
+included in the client bundle. Firebase web configuration is public; do not put
+private credentials or service-account keys there.
 
 ### Deploy
 
@@ -51,13 +42,10 @@ run automatically on pushes to `master` and deploy to the same Hosting target.
 
 ### GitHub Actions setup
 
-In the repository's **Settings → Secrets and variables → Actions**, add the
-eight `REACT_APP_FIREBASE_*` entries from `.env.example` as repository
-variables. Add a `FIREBASE_SERVICE_ACCOUNT` repository secret containing the
-JSON key for a service account with permission to deploy Firebase Hosting.
-Never commit the service-account key.
-The workflow will fail to deploy until these repository variables and the
-service-account secret have been added.
+In the repository's **Settings → Secrets and variables → Actions**, add a
+`FIREBASE_SERVICE_ACCOUNT` repository secret containing the JSON key for a
+service account with permission to deploy Firebase Hosting. Never commit the
+service-account key.
 
 Live site: [https://georgelitos.firebaseapp.com](https://georgelitos.firebaseapp.com)
 

@@ -1,15 +1,15 @@
 import firebase from 'firebase';
 
-// Your web app's Firebase configuration (loaded from environment variables)
+// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: import.meta.env.REACT_APP_FIREBASE_API_KEY,
-  authDomain: import.meta.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
-  databaseURL: import.meta.env.REACT_APP_FIREBASE_DATABASE_URL,
-  projectId: import.meta.env.REACT_APP_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.REACT_APP_FIREBASE_APP_ID,
-  measurementId: import.meta.env.REACT_APP_FIREBASE_MEASUREMENT_ID,
+  apiKey: 'AIzaSyCApryZyL56loIjoYtO3wTThlq3Q2bf1Tc',
+  authDomain: 'personal-website-f8fa4.firebaseapp.com',
+  databaseURL: 'https://personal-website-f8fa4.firebaseio.com',
+  projectId: 'personal-website-f8fa4',
+  storageBucket: 'personal-website-f8fa4.appspot.com',
+  messagingSenderId: '935330075647',
+  appId: '1:935330075647:web:e7cc2abcbd28e0fa878dca',
+  measurementId: 'G-ZRQ7RWX6JQ',
 };
 
 // Initialize Firebase

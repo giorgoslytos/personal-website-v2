@@ -1,13 +1,32 @@
 {
-  "hosting": {
-    "target": "main",
-    "public": "build",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ]
-  }
+  "hosting": [
+    {
+      "target": "main",
+      "public": "build",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    {
+      "target": "legacy-redirect",
+      "public": "build",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "redirects": [
+        {
+          "source": "/",
+          "destination": "https://georgelitos.web.app/",
+          "type": 301
+        },
+        {
+          "source": "/:path*",
+          "destination": "https://georgelitos.web.app/:path",
+          "type": 301
+        }
+      ]
+    }
+  ]
 }
