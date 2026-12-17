@@ -1,13 +1,18 @@
-import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useContext, useEffect, useRef } from 'react';
+import { Link, useHistory } from 'react-router-dom';
 import './Project.scss';
 import ProjectImg from './ProjectImg/ProjectImg';
 import ProjectDesc from './ProjectDesc/ProjectDesc';
 import Badge from '../Badge/Badge';
+import { ResizeContext } from '../../contexts/ResizeContext';
 import { gsapShorthand } from '../../utils/gsapShorthand';
 import { resolveProjectImage } from '../../utils/resolveProjectImage';
 
 const Project = ({ align, projectInfo }) => {
+  const history = useHistory();
+  const { windowWidth } = useContext(ResizeContext) || {};
+  const isMobile = typeof windowWidth === 'number' && windowWidth <= 800;
+  const projectPath = `/projects/${projectInfo.id}`;
   const refs = useRef([]);
   useEffect(() => {
     refs.current.forEach((el) => {
@@ -21,9 +26,24 @@ const Project = ({ align, projectInfo }) => {
     }
   };
 
+  const handleCardClick = (event) => {
+    if (!isMobile) {
+      return;
+    }
+    if (
+      event.target &&
+      typeof event.target.closest === 'function' &&
+      event.target.closest('a, button')
+    ) {
+      return;
+    }
+    history.push(projectPath);
+  };
+
   return (
     <div
       className="project"
+      onClick={handleCardClick}
       style={
         align === 'right'
           ? { flexDirection: 'row-reverse' }
@@ -48,7 +68,11 @@ const Project = ({ align, projectInfo }) => {
           </span>
           Project
         </div>
-        <div className="h3">{projectInfo.projectName}</div>
+        <div className="h3">
+          <Link to={projectPath} className="project-title-link">
+            {projectInfo.projectName}
+          </Link>
+        </div>
         <ProjectDesc align={align} text={projectInfo.descriptionPreview} />
         <div className="badges">
           {projectInfo.projectTechs.slice(0, 3).map((badgeName) => (
@@ -93,7 +117,7 @@ const Project = ({ align, projectInfo }) => {
         </div>
       </div>
       <Link
-        to={`/projects/${projectInfo.id}`}
+        to={projectPath}
         aria-label={`View ${projectInfo.projectName} details`}
       >
         <ProjectImg

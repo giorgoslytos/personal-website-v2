@@ -139,4 +139,105 @@ describe('Project routes', () => {
       screen.getByRole('link', { name: '← Back to projects' })
     ).toBeTruthy();
   });
+
+  it('navigates to the project route when clicking the project title link', () => {
+    render(
+      <FirebaseContext.Provider value={{ projects: [sampleProject] }}>
+        <ResizeContext.Provider value={{ width: 600, windowWidth: 1200 }}>
+          <MemoryRouter initialEntries={['/']}>
+            <Switch>
+              <Route exact path="/">
+                <Project align="left" projectInfo={sampleProject} />
+              </Route>
+              <Route path="/projects/:projectId" component={ProjectDetail} />
+            </Switch>
+          </MemoryRouter>
+        </ResizeContext.Provider>
+      </FirebaseContext.Provider>
+    );
+
+    fireEvent.click(screen.getByRole('link', { name: 'Dog Breeds' }));
+
+    expect(
+      screen.getByRole('heading', { name: 'Project overview' })
+    ).toBeTruthy();
+  });
+
+  it('navigates to the project route when clicking the project card body in mobile view', () => {
+    render(
+      <FirebaseContext.Provider value={{ projects: [sampleProject] }}>
+        <ResizeContext.Provider value={{ width: 320, windowWidth: 390 }}>
+          <MemoryRouter initialEntries={['/']}>
+            <Switch>
+              <Route exact path="/">
+                <Project align="left" projectInfo={sampleProject} />
+              </Route>
+              <Route path="/projects/:projectId" component={ProjectDetail} />
+            </Switch>
+          </MemoryRouter>
+        </ResizeContext.Provider>
+      </FirebaseContext.Provider>
+    );
+
+    fireEvent.click(screen.getByText('This project combines 2 different APIs.'));
+
+    expect(
+      screen.getByRole('heading', { name: 'Project overview' })
+    ).toBeTruthy();
+  });
+
+  it('does not navigate to the project route when clicking an external icon link in mobile view', () => {
+    const { container } = render(
+      <FirebaseContext.Provider value={{ projects: [sampleProject] }}>
+        <ResizeContext.Provider value={{ width: 320, windowWidth: 390 }}>
+          <MemoryRouter initialEntries={['/']}>
+            <Switch>
+              <Route exact path="/">
+                <Project align="left" projectInfo={sampleProject} />
+              </Route>
+              <Route path="/projects/:projectId" component={ProjectDetail} />
+            </Switch>
+          </MemoryRouter>
+        </ResizeContext.Provider>
+      </FirebaseContext.Provider>
+    );
+
+    const repoLink = container.querySelector(
+      `a[href="${sampleProject.projectLinks[0]}"]`
+    );
+    const preventNavigation = (event) => event.preventDefault();
+    repoLink.addEventListener('click', preventNavigation);
+
+    fireEvent.click(repoLink.querySelector('svg'));
+
+    expect(
+      screen.queryByRole('heading', { name: 'Project overview' })
+    ).toBeNull();
+    expect(
+      screen.getByText('This project combines 2 different APIs.')
+    ).toBeTruthy();
+  });
+
+  it('does not navigate to the project route when clicking the preview description in desktop view', () => {
+    render(
+      <FirebaseContext.Provider value={{ projects: [sampleProject] }}>
+        <ResizeContext.Provider value={{ width: 550, windowWidth: 1200 }}>
+          <MemoryRouter initialEntries={['/']}>
+            <Switch>
+              <Route exact path="/">
+                <Project align="left" projectInfo={sampleProject} />
+              </Route>
+              <Route path="/projects/:projectId" component={ProjectDetail} />
+            </Switch>
+          </MemoryRouter>
+        </ResizeContext.Provider>
+      </FirebaseContext.Provider>
+    );
+
+    fireEvent.click(screen.getByText('This project combines 2 different APIs.'));
+
+    expect(
+      screen.queryByRole('heading', { name: 'Project overview' })
+    ).toBeNull();
+  });
 });
